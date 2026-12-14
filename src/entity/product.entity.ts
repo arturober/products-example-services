@@ -1,24 +1,24 @@
-import { Entity, PrimaryKey, Property } from '@mikro-orm/core';
-import { CreateProductDto } from 'src/products/dto/create-product.dto';
+import { Entity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
+import { CreateProductDto } from '../products/dto/create-product.dto';
 
 @Entity()
 export class Product {
-  @PrimaryKey({ unsigned: true, autoincrement: true, columnType: 'int' })
+  @PrimaryKey({ type: 'number', autoincrement: true })
   id: number;
 
-  @Property({ length: 200 })
+  @Property({ type: 'string', length: 200 })
   description: string;
 
-  @Property({ length: 200, fieldName: 'imageUrl' })
+  @Property({ type: 'string', length: 200, fieldName: 'imageUrl' })
   imageUrl: string;
 
-  @Property({ columnType: 'smallint', default: 0 })
+  @Property({ type: 'number', default: 0 })
   rating?: number;
 
-  @Property({ columnType: 'decimal', precision: 8, scale: 2 })
+  @Property({ type: 'decimal', precision: 8, scale: 2 })
   price: number;
 
-  @Property({ columnType: 'datetime', defaultRaw: 'CURRENT_TIMESTAMP' })
+  @Property({ type: 'datetime', defaultRaw: 'CURRENT_TIMESTAMP' })
   available: Date;
 
   static fromDto(createProdDto: CreateProductDto): Product {

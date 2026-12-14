@@ -40,3 +40,11 @@ img/*
 !img/motherboard.jpg
 !img/ram.jpg
 !img/ssd.jpg
+
+# SQLite
+*.sqlite
+*.sqlite3
+*.db
+
+# Build info
+*.tsbuildinfo

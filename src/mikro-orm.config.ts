@@ -1,13 +1,20 @@
-import { ConnectionOptions } from '@mikro-orm/core';
+import { defineConfig, SqliteDriver, NodeSqliteDialect } from '@mikro-orm/sql';
+import { SeedManager } from '@mikro-orm/seeder';
 import { Product } from './entity/product.entity';
 
-export default {
+const dbName = process.env.DB_DATABASE || 'products.sqlite';
+
+export default defineConfig({
+  driver: SqliteDriver,
+  dbName,
+  driverOptions: new NodeSqliteDialect(dbName),
   entities: [Product],
-  type: 'mariadb', // one of `mongo` | `mysql` | `mariadb` | `postgresql` | `sqlite`
-  dbName: process.env.DB_DATABASE || 'products_angular',
-  user: process.env.DB_USERNAME || 'root',
-  password: process.env.DB_PASSWORD || '',
-  host: process.env.DB_SERVER_HOST || 'localhost',
-  port: parseInt(process.env.DB_SERVER_PORT, 10) || 3306,
-  debug: true,
-} as ConnectionOptions;
+  debug: process.env.NODE_ENV !== 'production',
+  extensions: [SeedManager],
+  seeder: {
+    path: './src/seeders',
+    defaultSeeder: 'DatabaseSeeder',
+    glob: '!(*.d).{js,ts}',
+    emit: 'ts',
+  },
+});

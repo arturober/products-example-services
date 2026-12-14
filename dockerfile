@@ -1,7 +1,7 @@
-FROM node:18-alpine
+FROM node:24-alpine
 WORKDIR /products-example
 COPY package*.json ./
-RUN npm install 
+RUN npm install
 COPY . .
 RUN npm run build
 RUN npm prune --omit=dev
